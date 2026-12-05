@@ -20,7 +20,7 @@ BuildRequires:	rpmbuild(macros) >= 2.042
 BuildRequires:	sed >= 4.0
 BuildRequires:	tar >= 1:1.22
 BuildRequires:	xz
-Requires:	glib2 >= 1:2.38.0
+Requires:	glib2%{?_isa} >= 1:2.38.0
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -43,10 +43,10 @@ samodzielnego repozytorium.
 Summary:	Header files for GNT library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki GNT
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	glib2-devel >= 1:2.38.0
-Requires:	ncurses-devel
-Requires:	ncurses-ext-devel
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	glib2-devel%{?_isa} >= 1:2.38.0
+Requires:	ncurses-devel%{?_isa}
+Requires:	ncurses-ext-devel%{?_isa}
 
 %description devel
 Header files for GNT library.
@@ -58,7 +58,7 @@ Pliki nagłówkowe biblioteki GNT.
 Summary:	Static GNT library
 Summary(pl.UTF-8):	Statyczna biblioteka GNT
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description static
 Static GNT library.
@@ -103,15 +103,15 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %defattr(644,root,root,755)
 %doc COPYRIGHT ChangeLog README.md
-%attr(755,root,root) %{_libdir}/libgnt.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libgnt.so.0
+%{_libdir}/libgnt.so.*.*.*
+%ghost %{_libdir}/libgnt.so.0
 %dir %{_libdir}/gnt
-%attr(755,root,root) %{_libdir}/gnt/irssi.so
-%attr(755,root,root) %{_libdir}/gnt/s.so
+%{_libdir}/gnt/irssi.so
+%{_libdir}/gnt/s.so
 
 %files devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libgnt.so
+%{_libdir}/libgnt.so
 %{_includedir}/gnt
 %{_pkgconfigdir}/gnt.pc
 
